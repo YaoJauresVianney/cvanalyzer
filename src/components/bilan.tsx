@@ -1,33 +1,31 @@
 import type { Analyse } from "@/lib/agent/boucle";
 import { ecrireDuree, ecrireMois } from "@/lib/duree";
+import { CRITERES, STATUTS } from "@/lib/rapport";
+import { Bouton } from "./bouton";
 import { Depliant } from "./depliant";
 import { useFocusInitial } from "./use-focus-initial";
 
-// Dans l'ordre des poids du score.
-const CRITERES = [
-  ["experiences", "Expériences"],
-  ["structure", "Structure"],
-  ["competences", "Compétences"],
-  ["resultats", "Résultats"],
-  ["langue", "Langue"],
-] as const;
-
-const STATUTS = { presente: "Présente", partielle: "Partielle", absente: "Absente" };
-
 interface Props {
   analyse: Analyse;
+  exemple: boolean;
   /** Les trois améliorations à faire en premier. */
   priorites: { id: string; action: string }[];
   surPriorite: (id: string) => void;
 }
 
-export function Bilan({ analyse, priorites, surPriorite }: Props) {
+export function Bilan({ analyse, exemple, priorites, surPriorite }: Props) {
   const { rapport, score, correspondance, periodes } = analyse;
   const titre = useFocusInitial<HTMLHeadingElement>();
 
   return (
     <div className="grid animate-monter items-start gap-10 duo:grid-cols-[minmax(0,1fr)_minmax(0,480px)] duo:gap-18">
       <div className="flex flex-col gap-5">
+        {exemple && (
+          <p className="bg-voile px-4.5 py-3 text-[16px]">
+            <strong className="font-semibold">Exemple.</strong> Ce CV est fictif et son rapport est
+            enregistré dans l’application : aucune IA n’a été appelée.
+          </p>
+        )}
         <h1 ref={titre} tabIndex={-1} className="font-medium tracking-[-0.025em] outline-none">
           <span className="sr-only">Score : </span>
           <span className="text-[clamp(84px,10vw,136px)] leading-[0.9]">{score}</span>{" "}
@@ -55,6 +53,9 @@ export function Bilan({ analyse, priorites, surPriorite }: Props) {
             </ol>
           </div>
         )}
+        <Bouton variante="contour" className="mt-3 self-start" onClick={() => print()}>
+          Imprimer le rapport
+        </Bouton>
       </div>
 
       <section aria-labelledby="titre-notes">
@@ -107,7 +108,7 @@ export function Bilan({ analyse, priorites, surPriorite }: Props) {
               </p>
               {periodes.trous.map(({ debut, fin, mois }) => (
                 <p key={debut} className="text-[17px]">
-                  Sans expérience de {ecrireMois(debut)} à {ecrireMois(fin)} ({ecrireDuree(mois)}).
+                  Sans expérience : {ecrireMois(debut)} à {ecrireMois(fin)} ({ecrireDuree(mois)}).
                 </p>
               ))}
               {periodes.incoherences.map(({ intitule, message }, i) => (

@@ -1,0 +1,174 @@
+{
+  "texteCv": "[NOM]\nAssistante commerciale\nAbidjan | [EMAIL] | [TÉLÉPHONE]\n\nPROFIL\nPersonne dynamique et motivée, à la recherche d'un poste dans une entreprise sérieuse.\n\nEXPÉRIENCE\nAssistante commerciale, Comptoir du Plateau, Abidjan, 01/2022 à 06/2026\n• Gestion des clients et des commandes.\n• Préparation des devis et des factures sous Sage.\n• Relance des factures en retard.\nCaissière, Marché des Rosiers, Abidjan, 01/2020 à 03/2021\n• Encaissement et accueil des clients.\n\nCOMPÉTENCES\nWord, Internet, Excel\n\nFORMATION\nBTS Gestion commerciale, 2020",
+  "analyse": {
+    "rapport": {
+      "resume": "Un parcours solide, raconté trop vaguement. Vous avez l’expérience des devis, de la facturation et de la relance, mais votre CV ne montre ni volumes ni résultats. Commencez par l’accroche : c’est la première chose que lit un recruteur.",
+      "metier": "Assistante commerciale",
+      "competences": [
+        {
+          "nom": "Devis et facturation",
+          "categorie": "technique",
+          "preuve": "demontree",
+          "citation": "Préparation des devis et des factures sous Sage."
+        },
+        {
+          "nom": "Sage",
+          "categorie": "outil",
+          "preuve": "demontree",
+          "citation": "Préparation des devis et des factures sous Sage."
+        },
+        {
+          "nom": "Relance des impayés",
+          "categorie": "technique",
+          "preuve": "demontree",
+          "citation": "Relance des factures en retard."
+        },
+        {
+          "nom": "Accueil des clients",
+          "categorie": "comportementale",
+          "preuve": "demontree",
+          "citation": "Encaissement et accueil des clients."
+        },
+        {
+          "nom": "Excel",
+          "categorie": "outil",
+          "preuve": "citee",
+          "citation": "Word, Internet, Excel"
+        }
+      ],
+      "notes": {
+        "structure": {
+          "note": 3,
+          "justification": "Les rubriques principales sont présentes et bien ordonnées, mais les langues manquent."
+        },
+        "experiences": {
+          "note": 3,
+          "justification": "Les postes et les dates sont clairs. Les missions restent trop générales."
+        },
+        "competences": {
+          "note": 3,
+          "justification": "La liste est générique et oublie Sage et la facturation, que vous pratiquez."
+        },
+        "resultats": {
+          "note": 1,
+          "justification": "Aucune mission ne montre un volume, un délai ou un résultat."
+        },
+        "langue": {
+          "note": 4,
+          "justification": "Les phrases sont courtes et sans faute gênante."
+        }
+      },
+      "faiblesses": [
+        {
+          "id": "accroche",
+          "titre": "L’accroche ne dit rien de votre métier",
+          "gravite": "haute",
+          "explication": "« Dynamique et motivée » convient à n’importe quel candidat. Le recruteur ne voit ni votre métier, ni votre expérience, ni le poste visé.",
+          "citation": "Personne dynamique et motivée, à la recherche d'un poste dans une entreprise sérieuse."
+        },
+        {
+          "id": "resultats",
+          "titre": "Aucun résultat chiffré",
+          "gravite": "haute",
+          "explication": "« Gestion des clients » décrit une tâche, pas ce que vous accomplissez. Un volume ou un délai suffit à la rendre concrète.",
+          "citation": "Gestion des clients et des commandes."
+        },
+        {
+          "id": "competences",
+          "titre": "Des compétences trop génériques",
+          "gravite": "moyenne",
+          "explication": "Word et Internet ne vous distinguent pas. Sage et la facturation, que vous pratiquez, manquent à la liste.",
+          "citation": "Word, Internet, Excel"
+        },
+        {
+          "id": "trou",
+          "titre": "Une période sans activité, non expliquée",
+          "gravite": "moyenne",
+          "explication": "Neuf mois séparent vos deux postes. Une ligne suffit pour éviter que le recruteur imagine le pire.",
+          "citation": null
+        },
+        {
+          "id": "langues",
+          "titre": "Aucune langue indiquée",
+          "gravite": "basse",
+          "explication": "La rubrique est absente. Indiquez chaque langue avec votre niveau réel.",
+          "citation": null
+        }
+      ],
+      "ameliorations": [
+        {
+          "faiblesseId": "accroche",
+          "action": "Réécrire l’accroche",
+          "avant": "Personne dynamique et motivée, à la recherche d'un poste dans une entreprise sérieuse.",
+          "apres": "Assistante commerciale expérimentée en suivi des clients, devis et facturation sous Sage. Je recherche un poste de [à compléter : poste visé] à Abidjan."
+        },
+        {
+          "faiblesseId": "resultats",
+          "action": "Chiffrer le suivi des clients",
+          "avant": "Gestion des clients et des commandes.",
+          "apres": "Suivi de [à compléter : nombre] clients et traitement de [à compléter : nombre] commandes par semaine."
+        },
+        {
+          "faiblesseId": "resultats",
+          "action": "Montrer l’effet des relances",
+          "avant": "Relance des factures en retard.",
+          "apres": "Relance des factures en retard, avec [à compléter : montant ou part des impayés recouvrés]."
+        },
+        {
+          "faiblesseId": "competences",
+          "action": "Préciser les compétences",
+          "avant": "Word, Internet, Excel",
+          "apres": "Sage, Excel, devis et facturation, relance des impayés, accueil des clients"
+        },
+        {
+          "faiblesseId": "trou",
+          "action": "Expliquer la période sans poste",
+          "avant": null,
+          "apres": "2021 : [à compléter : formation, recherche d’emploi ou projet personnel d’avril à décembre]"
+        },
+        {
+          "faiblesseId": "langues",
+          "action": "Ajouter les langues",
+          "avant": null,
+          "apres": "LANGUES\nFrançais : [à compléter : niveau]\n[à compléter : autre langue et niveau]"
+        }
+      ],
+      "offre": {
+        "exigences": [
+          {
+            "libelle": "Expérience en assistanat commercial",
+            "statut": "presente",
+            "citation": "Assistante commerciale, Comptoir du Plateau"
+          },
+          {
+            "libelle": "Facturation sous Sage",
+            "statut": "presente",
+            "citation": "Préparation des devis et des factures sous Sage."
+          },
+          {
+            "libelle": "Suivi des impayés",
+            "statut": "presente",
+            "citation": "Relance des factures en retard."
+          },
+          {
+            "libelle": "Bonne maîtrise d’Excel",
+            "statut": "partielle",
+            "citation": "Word, Internet, Excel"
+          },
+          {
+            "libelle": "Anglais professionnel",
+            "statut": "absente",
+            "citation": null
+          }
+        ]
+      }
+    },
+    "score": 57,
+    "correspondance": 70,
+    "periodes": {
+      "dureeTotaleMois": 69,
+      "trous": [{ "debut": "2021-04", "fin": "2021-12", "mois": 9 }],
+      "incoherences": []
+    }
+  }
+}

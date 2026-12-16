@@ -2,7 +2,7 @@
 export function TexteACompleter({ texte }: { texte: string }) {
   return texte.split(/(\[à compléter[^\]]*\])/i).map((partie, i) =>
     i % 2 === 1 ? (
-      <strong key={i} className="box-decoration-clone bg-papier px-1 font-semibold text-rouge-texte">
+      <strong key={i} className="box-decoration-clone bg-papier px-1 font-semibold text-rouge-texte print:px-0 print:underline">
         {partie}
       </strong>
     ) : (

@@ -1,6 +1,6 @@
 import type { ChangeEvent } from "react";
 import { FICHIER_MAX_MO, FORMATS_ACCEPTES, PAGES_MAX } from "@/lib/cv/extraire";
-import { classesBouton } from "./bouton";
+import { Bouton, classesBouton } from "./bouton";
 import { ChampOffre } from "./champ-offre";
 import { Forme, type Categorie } from "./formes";
 
@@ -12,9 +12,18 @@ interface Props {
   offre: string;
   surFichier: (fichier: File | undefined) => void;
   surOffre: (texte: string) => void;
+  surExemple: () => void;
 }
 
-export function EcranImport({ lecture, erreur, depot, offre, surFichier, surOffre }: Props) {
+export function EcranImport({
+  lecture,
+  erreur,
+  depot,
+  offre,
+  surFichier,
+  surOffre,
+  surExemple,
+}: Props) {
   function choisir({ currentTarget }: ChangeEvent<HTMLInputElement>) {
     surFichier(currentTarget.files?.[0]);
     currentTarget.value = ""; // permet de reprendre le même fichier après une erreur
@@ -34,23 +43,28 @@ export function EcranImport({ lecture, erreur, depot, offre, surFichier, surOffr
         <Mot categorie="faiblesses">faiblesses</Mot> et rédige des{" "}
         <Mot categorie="ameliorations">améliorations</Mot>.
       </p>
-      <label className={`relative mt-2 ${classesBouton({ taille: "grand" })}`}>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 18 18"
-          className="size-[18px] fill-none stroke-current stroke-2"
-        >
-          <path d="M9 13V2M4 7l5-5 5 5M1 17h16" />
-        </svg>
-        Importer mon CV
-        <input
-          type="file"
-          accept={FORMATS_ACCEPTES}
-          onChange={choisir}
-          aria-describedby="import-aide"
-          className="absolute inset-0 size-full cursor-pointer opacity-0"
-        />
-      </label>
+      <div className="mt-2 flex flex-wrap items-center gap-4">
+        <label className={`relative ${classesBouton({ taille: "grand" })}`}>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 18 18"
+            className="size-[18px] fill-none stroke-current stroke-2"
+          >
+            <path d="M9 13V2M4 7l5-5 5 5M1 17h16" />
+          </svg>
+          Importer mon CV
+          <input
+            type="file"
+            accept={FORMATS_ACCEPTES}
+            onChange={choisir}
+            aria-describedby="import-aide"
+            className="absolute inset-0 size-full cursor-pointer opacity-0"
+          />
+        </label>
+        <Bouton variante="lien" taille="grand" className="max-sm:px-0" onClick={surExemple}>
+          Voir un exemple
+        </Bouton>
+      </div>
       <p
         id="import-aide"
         aria-live="polite"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type DragEvent } from "react";
+import donneesExemple from "@/data/exemple.json";
 import type { Analyse } from "@/lib/agent/boucle";
 import { ErreurAnalyse, lancerAnalyse } from "@/lib/analyser";
 import { extraireTexte, RefusFichier } from "@/lib/cv/extraire";
@@ -24,6 +25,7 @@ export function Application() {
   const [etapes, setEtapes] = useState<string[] | null>(null);
   const [echec, setEchec] = useState<ErreurAnalyse | null>(null);
   const [analyse, setAnalyse] = useState<Analyse | null>(null);
+  const [exemple, setExemple] = useState(false);
   const annulation = useRef<AbortController>(null);
   const [lecture, setLecture] = useState<string | null>(null);
   const [erreur, setErreur] = useState("");
@@ -102,7 +104,16 @@ export function Application() {
     }
   }
 
+  function voirExemple() {
+    if (occupe.current) return; // un fichier est en cours de lecture
+    const { texteCv, analyse: analyseExemple } = donneesExemple;
+    setSaisie({ nom: "Exemple", texte: texteCv, propositions: [], accord: false });
+    setAnalyse(analyseExemple as Analyse);
+    setExemple(true);
+  }
+
   function recommencer() {
+    setExemple(false);
     setSaisie(null);
     setAnalyse(null);
     setEchec(null);
@@ -110,22 +121,22 @@ export function Application() {
 
   return (
     <div
-      className="flex min-h-screen flex-col"
+      className="flex min-h-screen flex-col print:block print:min-h-0"
       onDragOver={survoler}
       onDragLeave={quitter}
       onDrop={deposer}
     >
       {!MODE_REEL && (
-        <p className="bg-encre px-6 py-2.5 text-center text-[16px] leading-snug text-papier">
+        <p className="bg-encre print:hidden px-6 py-2.5 text-center text-[16px] leading-snug text-papier">
           <strong className="font-semibold">Démonstration.</strong> N’importez que des CV fictifs :
           Google peut lire et réutiliser les textes envoyés.
         </p>
       )}
-      <div className="mx-auto flex w-full max-w-[1328px] flex-1 flex-col px-6">
+      <div className="mx-auto flex w-full max-w-[1328px] flex-1 flex-col px-6 print:block print:p-0">
         <EnTete>
           {saisie && !etapes && (
             <Bouton variante="contour" onClick={recommencer}>
-              Autre CV
+              {exemple ? "Importer mon CV" : "Autre CV"}
             </Bouton>
           )}
         </EnTete>
@@ -137,7 +148,7 @@ export function Application() {
             surAnnuler={() => annulation.current?.abort()}
           />
         )}
-        {saisie && analyse && <EcranResultats analyse={analyse} texteCv={saisie.texte} />}
+        {saisie && analyse && <EcranResultats analyse={analyse} texteCv={saisie.texte} exemple={exemple} />}
         {saisie && !etapes && !analyse && (
           <EcranVerification
             saisie={saisie}
@@ -162,6 +173,7 @@ export function Application() {
               offre={offre}
               surFichier={importer}
               surOffre={setOffre}
+              surExemple={voirExemple}
             />
             <Scene depot={depot} />
           </main>
