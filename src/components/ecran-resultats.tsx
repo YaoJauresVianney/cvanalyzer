@@ -47,6 +47,7 @@ export function EcranResultats({ analyse, texteCv, exemple }: Props) {
   );
   const [actif, setActif] = useState<string | null>(elements[onglet][0]?.id ?? null);
   const [appliquees, setAppliquees] = useState<string[]>([]);
+  const [annonce, setAnnonce] = useState("");
 
   const estAppliquee = ({ id }: { id: string }) => appliquees.includes(id);
   const corrections = (cle: string) => ameliorations.filter((a) => a.faiblesseId === cle);
@@ -70,6 +71,7 @@ export function EcranResultats({ analyse, texteCv, exemple }: Props) {
   function appliquer(amelioration: Amelioration) {
     if (estAppliquee(amelioration)) {
       setAppliquees(appliquees.filter((id) => id !== amelioration.id));
+      setAnnonce(`Retiré de l’aperçu : ${amelioration.action}`);
       return;
     }
     // Deux textes ne peuvent pas remplacer le même passage : le dernier choisi l'emporte.
@@ -80,6 +82,14 @@ export function EcranResultats({ analyse, texteCv, exemple }: Props) {
       ...appliquees.filter((id) => !genants.some((g) => g.id === id)),
       amelioration.id,
     ]);
+    setAnnonce(`Appliqué à l’aperçu : ${amelioration.action}`);
+  }
+
+  /** Sur téléphone, l'aperçu est sous la liste. */
+  function montrerApercu() {
+    const passage = document.querySelector<HTMLElement>("[data-actif]");
+    passage?.closest("section")?.focus({ preventScroll: true });
+    passage?.scrollIntoView({ block: "center" });
   }
 
   const marques = (elements[onglet] as { id: string; place: Place | null }[]).flatMap(
@@ -122,7 +132,14 @@ export function EcranResultats({ analyse, texteCv, exemple }: Props) {
             <h2 id="titre-rapport" className="sr-only">
               Rapport détaillé
             </h2>
-            <div className="relative grid grid-cols-3 border-b-[1.5px] border-encre">
+            <p role="status" className="sr-only">
+              {annonce}
+            </p>
+            <div
+              role="group"
+              aria-label="Partie du rapport"
+              className="relative grid grid-cols-3 border-b-[1.5px] border-encre"
+            >
               {ONGLETS.map(({ categorie, nom }) => {
                 const choisi = categorie === onglet;
                 return (
@@ -230,6 +247,15 @@ export function EcranResultats({ analyse, texteCv, exemple }: Props) {
                             </Bouton>
                           )}
                           <BoutonCopier texte={apres} />
+                          {appliquee && (
+                            <Bouton
+                              variante="lien"
+                              className="max-sm:px-0 duo:hidden"
+                              onClick={montrerApercu}
+                            >
+                              Voir dans l’aperçu
+                            </Bouton>
+                          )}
                         </div>
                       )}
                     </>,

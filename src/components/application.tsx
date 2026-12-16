@@ -26,6 +26,7 @@ export function Application() {
   const [echec, setEchec] = useState<ErreurAnalyse | null>(null);
   const [analyse, setAnalyse] = useState<Analyse | null>(null);
   const [exemple, setExemple] = useState(false);
+  const [retour, setRetour] = useState(false);
   const annulation = useRef<AbortController>(null);
   const [lecture, setLecture] = useState<string | null>(null);
   const [erreur, setErreur] = useState("");
@@ -113,6 +114,7 @@ export function Application() {
   }
 
   function recommencer() {
+    setRetour(true);
     setExemple(false);
     setSaisie(null);
     setAnalyse(null);
@@ -127,10 +129,13 @@ export function Application() {
       onDrop={deposer}
     >
       {!MODE_REEL && (
-        <p className="bg-encre print:hidden px-6 py-2.5 text-center text-[16px] leading-snug text-papier">
+        <aside
+          aria-label="Mode démonstration"
+          className="bg-encre px-6 py-2.5 text-center text-[16px] leading-snug text-papier print:hidden"
+        >
           <strong className="font-semibold">Démonstration.</strong> N’importez que des CV fictifs :
           Google peut lire et réutiliser les textes envoyés.
-        </p>
+        </aside>
       )}
       <div className="mx-auto flex w-full max-w-[1328px] flex-1 flex-col px-6 print:block print:p-0">
         <EnTete>
@@ -167,6 +172,7 @@ export function Application() {
         {!saisie && (
           <main className="grid flex-1 items-center gap-10 pt-4 pb-14 duo:grid-cols-[minmax(0,1fr)_minmax(0,1.04fr)] duo:gap-16">
             <EcranImport
+              retour={retour}
               lecture={lecture}
               erreur={erreur}
               depot={depot}

@@ -32,7 +32,7 @@ export function ApercuCv({ texte, onglet, marques, remplacements, ajouts, actif 
     if (!passage) return;
     const { top } = passage.getBoundingClientRect();
     const { top: haut, height } = cadre.current!.getBoundingClientRect();
-    cadre.current!.scrollBy({ top: top - haut - height / 3, behavior: "smooth" });
+    cadre.current!.scrollBy({ top: top - haut - height / 3 });
   }, [actif, onglet]);
 
   const lignes = decouper(texte, marques, remplacements);
@@ -47,7 +47,7 @@ export function ApercuCv({ texte, onglet, marques, remplacements, ajouts, actif 
       ref={cadre}
       aria-label="Aperçu du CV"
       tabIndex={0}
-      className="w-full max-w-[520px] animate-deplier bg-papier py-8 pr-7 pl-9 text-[15px] leading-[1.45] shadow-[0_2px_3px_rgb(21_24_27/.08),0_24px_48px_rgb(21_24_27/.12)] duo:sticky duo:top-6 duo:max-h-[calc(100vh-48px)] duo:overflow-y-auto duo:py-11 duo:pr-11 duo:pl-12"
+      className="w-full max-w-[520px] animate-deplier motion-safe:scroll-smooth bg-papier py-8 pr-7 pl-9 text-[15px] leading-[1.45] shadow-[0_2px_3px_rgb(21_24_27/.08),0_24px_48px_rgb(21_24_27/.12)] duo:sticky duo:top-6 duo:max-h-[calc(100vh-48px)] duo:overflow-y-auto duo:py-11 duo:pr-11 duo:pl-12"
     >
       {lignes.map((ligne, i) => {
         const brut = ligne.map((morceau) => morceau.texte).join("");

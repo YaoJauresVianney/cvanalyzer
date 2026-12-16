@@ -3,8 +3,11 @@ import { FICHIER_MAX_MO, FORMATS_ACCEPTES, PAGES_MAX } from "@/lib/cv/extraire";
 import { Bouton, classesBouton } from "./bouton";
 import { ChampOffre } from "./champ-offre";
 import { Forme, type Categorie } from "./formes";
+import { useFocusInitial } from "./use-focus-initial";
 
 interface Props {
+  /** L'utilisateur revient d'un autre écran : au premier affichage, on ne déplace pas le focus. */
+  retour: boolean;
   /** Nom du fichier en cours de lecture. */
   lecture: string | null;
   erreur: string;
@@ -16,6 +19,7 @@ interface Props {
 }
 
 export function EcranImport({
+  retour,
   lecture,
   erreur,
   depot,
@@ -24,6 +28,8 @@ export function EcranImport({
   surOffre,
   surExemple,
 }: Props) {
+  const titre = useFocusInitial<HTMLHeadingElement>(retour);
+
   function choisir({ currentTarget }: ChangeEvent<HTMLInputElement>) {
     surFichier(currentTarget.files?.[0]);
     currentTarget.value = ""; // permet de reprendre le même fichier après une erreur
@@ -35,7 +41,11 @@ export function EcranImport({
 
   return (
     <div className="flex animate-monter flex-col items-start gap-7">
-      <h1 className="text-[clamp(40px,5vw,72px)] leading-[1.04] font-medium tracking-[-0.025em] text-balance">
+      <h1
+        ref={titre}
+        tabIndex={-1}
+        className="text-[clamp(40px,5vw,72px)] leading-[1.04] font-medium tracking-[-0.025em] text-balance outline-none"
+      >
         Faites relire votre CV avant de l’envoyer.
       </h1>
       <p className="max-w-[30em] text-[clamp(18px,1.55vw,22px)] text-encre-douce">

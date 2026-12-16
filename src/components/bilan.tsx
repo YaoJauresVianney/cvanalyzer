@@ -38,13 +38,14 @@ export function Bilan({ analyse, exemple, priorites, surPriorite }: Props) {
         {priorites.length > 0 && (
           <div className="mt-3">
             <h2 className="text-[22px] leading-tight font-medium">À faire en premier</h2>
-            <ol className="mt-3 flex list-decimal flex-col gap-2.5 pl-6 marker:font-medium">
+            <ol className="mt-3 flex list-decimal flex-col gap-4.5 pl-6 marker:font-medium">
               {priorites.map(({ id, action }) => (
                 <li key={id} className="pl-1">
+                  {/* `before` agrandit la zone à toucher sans écarter le texte. */}
                   <button
                     type="button"
                     onClick={() => surPriorite(id)}
-                    className="text-left align-top underline decoration-[1.5px] underline-offset-[5px] duration-350 wrap-anywhere hover:bg-voile"
+                    className="relative text-left before:absolute before:inset-x-0 before:-inset-y-[9px] align-top underline decoration-[1.5px] underline-offset-[5px] duration-350 wrap-anywhere hover:bg-voile"
                   >
                     {action}
                   </button>
