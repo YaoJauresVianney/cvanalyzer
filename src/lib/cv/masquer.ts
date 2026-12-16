@@ -66,24 +66,30 @@ export interface Proposition {
   passage: string;
 }
 
-/** Masque toutes les occurrences d'un passage, quels que soient la casse et les accents. */
+/** Masque toutes les occurrences d'un passage en mots entiers, sans tenir compte de la casse ni des accents. */
 export function masquerPassage(
   texte: string,
   passage: string,
   repere: Proposition["repere"] | "MASQUÉ" = "MASQUÉ",
 ): string {
-  if (!passage.trim()) return texte;
-  const places = trouverTout(normaliserAvecPositions(texte), passage);
-  // L'utilisateur a pu sélectionner un morceau de mot : on le masque tel quel.
-  if (places.length === 0) return texte.replaceAll(passage, () => `[${repere}]`);
-
   let resultat = "";
   let suite = 0;
-  for (const { debut, fin } of places) {
+  for (const { debut, fin } of trouverTout(normaliserAvecPositions(texte), passage)) {
     resultat += `${texte.slice(suite, debut)}[${repere}]`;
     suite = fin;
   }
   return resultat + texte.slice(suite);
+}
+
+/** Masque l'endroit sélectionné, même au milieu d'un mot, puis le même passage ailleurs. */
+export function masquerSelection(texte: string, debut: number, fin: number): string {
+  const selection = texte.slice(debut, fin);
+  const passage = selection.trim();
+  if (!passage) return texte;
+  // Les espaces et les sauts de ligne pris avec la sélection restent en place.
+  const depart = debut + selection.indexOf(passage);
+  const masque = `${texte.slice(0, depart)}[MASQUÉ]${texte.slice(depart + passage.length)}`;
+  return masquerPassage(masque, passage);
 }
 
 /** Nom, adresse et date de naissance probables : l'utilisateur accepte ou refuse chacun. */

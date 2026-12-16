@@ -1,15 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type Ref } from "react";
 import { TAILLES } from "@/lib/tailles";
 
 interface Props {
   texte: string;
   surChangement: (texte: string) => void;
+  ref?: Ref<HTMLTextAreaElement>;
 }
 
 /** Offre d'emploi facultative, repliée tant que l'utilisateur n'en veut pas. */
-export function ChampOffre({ texte, surChangement }: Props) {
+export function ChampOffre({ texte, surChangement, ref }: Props) {
   // Valeur de départ seulement : ensuite, c'est l'utilisateur qui ouvre et ferme.
   const [ouvert] = useState(texte !== "");
   const longueur = texte.trim().length;
@@ -32,10 +33,12 @@ export function ChampOffre({ texte, surChangement }: Props) {
           Facultatif. Collez le texte de l’offre pour mesurer la correspondance avec votre CV.
         </label>
         <textarea
+          ref={ref}
           id="offre"
           rows={7}
           value={texte}
           onChange={(e) => surChangement(e.target.value)}
+          spellCheck={false}
           aria-invalid={tropLong}
           aria-describedby="offre-longueur"
           className="w-full resize-y border-[1.5px] border-encre bg-papier px-4 py-3 text-[17px] leading-[1.45] aria-invalid:border-rouge"
@@ -46,7 +49,7 @@ export function ChampOffre({ texte, surChangement }: Props) {
         >
           {longueur > 0 &&
             `${longueur.toLocaleString("fr-FR")} caractères sur ${TAILLES.offreMax.toLocaleString("fr-FR")} maximum.`}
-          {tropLong && " Raccourcissez l’offre : gardez les missions et les exigences."}
+          {tropLong && " Raccourcissez l’offre : gardez les missions et les exigences."}
         </p>
       </div>
     </details>

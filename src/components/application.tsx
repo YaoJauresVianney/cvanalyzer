@@ -2,17 +2,22 @@
 
 import { useRef, useState, type DragEvent } from "react";
 import { extraireTexte, RefusFichier } from "@/lib/cv/extraire";
+import { masquerAutomatiquement, proposerMasquages } from "@/lib/cv/masquer";
+import { MODE_REEL } from "@/lib/mode";
 import { Bouton } from "./bouton";
+import { EcranAnalyse } from "./ecran-analyse";
 import { EcranImport } from "./ecran-import";
-import { EcranVerification } from "./ecran-verification";
+import { EcranVerification, type Saisie } from "./ecran-verification";
 import { EnTete } from "./en-tete";
 import { Scene } from "./scene";
 
 const contientFichier = (e: DragEvent) => e.dataTransfer.types.includes("Files");
 
 export function Application() {
-  const [cv, setCv] = useState<{ nom: string; texte: string } | null>(null);
+  const [saisie, setSaisie] = useState<Saisie | null>(null);
   const [offre, setOffre] = useState("");
+  const [code, setCode] = useState("");
+  const [analyse, setAnalyse] = useState(false);
   const [lecture, setLecture] = useState<string | null>(null);
   const [erreur, setErreur] = useState("");
   const [depot, setDepot] = useState(false);
@@ -24,7 +29,13 @@ export function Application() {
     setErreur("");
     setLecture(fichier.name);
     try {
-      setCv({ nom: fichier.name, texte: await extraireTexte(fichier) });
+      const texte = await extraireTexte(fichier);
+      setSaisie({
+        nom: fichier.name,
+        texte: masquerAutomatiquement(texte),
+        propositions: proposerMasquages(texte),
+        accord: false,
+      });
     } catch (e) {
       setErreur(
         e instanceof RefusFichier
@@ -41,7 +52,7 @@ export function Application() {
   function survoler(e: DragEvent) {
     if (!contientFichier(e)) return;
     e.preventDefault();
-    if (cv) {
+    if (saisie) {
       e.dataTransfer.dropEffect = "none";
     } else {
       setDepot(true);
@@ -57,22 +68,48 @@ export function Application() {
     if (!contientFichier(e)) return;
     e.preventDefault();
     setDepot(false);
-    if (!cv) void importer(e.dataTransfer.files[0]);
+    if (!saisie) void importer(e.dataTransfer.files[0]);
+  }
+
+  function recommencer() {
+    setSaisie(null);
+    setAnalyse(false);
   }
 
   return (
-    <div onDragOver={survoler} onDragLeave={quitter} onDrop={deposer}>
-      <div className="mx-auto flex min-h-screen max-w-[1328px] flex-col px-6">
+    <div
+      className="flex min-h-screen flex-col"
+      onDragOver={survoler}
+      onDragLeave={quitter}
+      onDrop={deposer}
+    >
+      {!MODE_REEL && (
+        <p className="bg-encre px-6 py-2.5 text-center text-[16px] leading-snug text-papier">
+          <strong className="font-semibold">Démonstration.</strong> N’importez que des CV fictifs :
+          Google peut lire et réutiliser les textes envoyés.
+        </p>
+      )}
+      <div className="mx-auto flex w-full max-w-[1328px] flex-1 flex-col px-6">
         <EnTete>
-          {cv && (
-            <Bouton variante="contour" onClick={() => setCv(null)}>
+          {saisie && (
+            <Bouton variante="contour" onClick={recommencer}>
               Autre CV
             </Bouton>
           )}
         </EnTete>
-        {cv ? (
-          <EcranVerification nom={cv.nom} texte={cv.texte} />
-        ) : (
+        {saisie && analyse && <EcranAnalyse surRetour={() => setAnalyse(false)} />}
+        {saisie && !analyse && (
+          <EcranVerification
+            saisie={saisie}
+            offre={offre}
+            code={code}
+            surSaisie={setSaisie}
+            surOffre={setOffre}
+            surCode={setCode}
+            surAnalyse={() => setAnalyse(true)}
+          />
+        )}
+        {!saisie && (
           <main className="grid flex-1 items-center gap-10 pt-4 pb-14 duo:grid-cols-[minmax(0,1fr)_minmax(0,1.04fr)] duo:gap-16">
             <EcranImport
               lecture={lecture}

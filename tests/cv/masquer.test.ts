@@ -3,6 +3,7 @@ import {
   masquerAutomatiquement,
   masquerEmailsEtTelephones,
   masquerPassage,
+  masquerSelection,
   proposerMasquages,
 } from "@/lib/cv/masquer";
 
@@ -181,9 +182,9 @@ describe("masquage d'un passage", () => {
     expect(masquerPassage("Ali, alignement", "Ali", "NOM")).toBe("[NOM], alignement");
   });
 
-  test("masque un morceau de mot choisi à la main et ignore un passage vide", () => {
-    expect(masquerPassage("Réf. AB1234", "1234")).toBe("Réf. AB[MASQUÉ]");
+  test("ignore un passage vide ou absent", () => {
     expect(masquerPassage("Awa", "  ")).toBe("Awa");
+    expect(masquerPassage("Awa", "Koné")).toBe("Awa");
   });
 
   test("appliquer toutes les propositions masque l'en-tête", () => {
@@ -196,5 +197,33 @@ describe("masquage d'un passage", () => {
     expect(masque).toBe(
       "[NOM]\nNée le [DATE DE NAISSANCE]\n[ADRESSE] | [EMAIL] | [TÉLÉPHONE]\nExpérience",
     );
+  });
+});
+
+describe("masquage de la sélection", () => {
+  const masquer = (texte: string, selection: string) => {
+    const debut = texte.indexOf(selection);
+    return masquerSelection(texte, debut, debut + selection.length);
+  };
+
+  test("masque aussi le même passage ailleurs", () => {
+    expect(masquer("Sage SARL\nStage chez SAGE SARL", "Sage SARL")).toBe(
+      "[MASQUÉ]\nStage chez [MASQUÉ]",
+    );
+  });
+
+  test("masque un morceau de mot sans toucher aux autres mots", () => {
+    expect(masquer("Réf. AB1234", "1234")).toBe("Réf. AB[MASQUÉ]");
+    expect(masquer("Yann, Abidjan", "an")).toBe("Y[MASQUÉ]n, Abidjan");
+  });
+
+  test("masque l'endroit choisi même si le passage existe ailleurs en mot entier", () => {
+    expect(masquerSelection("Alison et Ali", 0, 3)).toBe("[MASQUÉ]son et [MASQUÉ]");
+  });
+
+  test("garde les sauts de ligne sélectionnés et ignore une sélection vide", () => {
+    expect(masquer("Awa\nKoné\nCV", "Awa\nKoné\n")).toBe("[MASQUÉ]\nCV");
+    expect(masquerSelection("Awa Koné", 3, 4)).toBe("Awa Koné");
+    expect(masquerSelection("Awa", 1, 1)).toBe("Awa");
   });
 });
