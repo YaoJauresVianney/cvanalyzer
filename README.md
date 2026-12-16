@@ -19,3 +19,4 @@ npm run dev                  # http://localhost:3000
 | `npm run typecheck` | Contrôle des types |
 | `npm run lint` | Contrôle du code |
 | `npm run build` | Version de production |
+| `npm run cv` | Recrée les PDF et les DOCX des CV fictifs (`tests/cv`) à partir des textes |

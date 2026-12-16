@@ -178,7 +178,12 @@ const CODE_POSTAL = /(?<!\d)\d{5} \p{Lu}[\p{L}'’ -]+/u;
 const COMMUNES =
   /(?<!\p{L})(?:abobo|adjame|anyama|attecoube|bingerville|cocody|koumassi|marcory|plateau|port-bouet|songon|treichville|yopougon)(?!\p{L})/u;
 
+const RUBRIQUE_EXPERIENCE =
+  /^(?:(?:work|professional|employment) )?(?:experiences?|history|parcours|emplois?)(?!\p{L})/u;
+
 function chercherAdresses(lignes: string[]): string[] {
+  const experience = lignes.findIndex((ligne) => RUBRIQUE_EXPERIENCE.test(normaliser(ligne)));
+  const finEnTete = experience < 0 ? LIGNES_EN_TETE : Math.min(experience, LIGNES_EN_TETE);
   return lignes.flatMap((ligne, i) => {
     const etiquette = ETIQUETTE_ADRESSE.exec(ligne);
     if (etiquette) return segments(etiquette[1], /[|•·\t]/).slice(0, 1);
@@ -188,7 +193,7 @@ function chercherAdresses(lignes: string[]): string[] {
         const trouve = voie.exec(segment);
         if (trouve) return [trouve[0]];
       }
-      if (i >= LIGNES_EN_TETE) return [];
+      if (i >= finEnTete) return [];
       if (COMMUNES.test(normaliser(segment))) return [segment];
       return CODE_POSTAL.exec(segment)?.slice(0, 1) ?? [];
     });

@@ -1,0 +1,17 @@
+Ingénieur de données (H/F), Nimba Analytics, Abidjan
+
+Nous cherchons une personne pour construire et maintenir nos flux de données.
+
+Missions
+- Développer des flux de données en Python et SQL.
+- Administrer notre entrepôt de données BigQuery.
+- Automatiser les traitements avec Airflow.
+
+Profil recherché
+- Diplôme d'ingénieur ou master en informatique.
+- 3 ans d'expérience en ingénierie des données.
+- Maîtrise de Python et de SQL.
+- Bonne connaissance de BigQuery et d'Airflow.
+- Pratique de Docker.
+- Anglais professionnel.
+- La maîtrise d'Excel est un plus.

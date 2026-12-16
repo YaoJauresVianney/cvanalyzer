@@ -151,6 +151,8 @@ describe("propositions", () => {
   test("ne prend pas un employeur du corps du CV pour une adresse", () => {
     const cv = "Ligne\n".repeat(10) + "Assistante, Comptoir du Plateau\nBudget : 15000 FCFA";
     expect(proposer(cv, "ADRESSE")).toEqual([]);
+    const court = "Awa Koné\nEXPÉRIENCE\nAssistante commerciale, Comptoir du Plateau, depuis 2022";
+    expect(proposer(court, "ADRESSE")).toEqual([]);
   });
 
   test.each([

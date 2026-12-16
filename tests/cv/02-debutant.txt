@@ -1,0 +1,27 @@
+Kevin Assamoi
+Étudiant en informatique
+Yopougon Maroc, Abidjan | kevin.assamoi@example.com | 07 00 00 02 02
+
+OBJECTIF
+Étudiant en dernière année de licence, je cherche un premier emploi ou un stage de fin d'études en développement web.
+
+FORMATION
+Licence Informatique, École Supérieure du Banco, Abidjan, en cours, diplôme prévu en 2027
+Baccalauréat série D, Lycée des Cocotiers, Abidjan, 2023
+
+PROJETS
+Site de réservation de salles, projet de licence
+• Réalisation en équipe de 4 étudiants avec React et Node.js.
+• J'ai créé le formulaire de réservation et la base de données MySQL.
+Application de suivi de dépenses, projet personnel
+• Application mobile simple en JavaScript.
+
+VIE ASSOCIATIVE
+Club informatique de l'école
+• Aide aux nouveaux étudiants pendant les ateliers du samedi.
+
+COMPÉTENCES
+HTML, CSS, JavaScript, React, Node.js, MySQL, Git
+
+LANGUES
+Français courant, anglais scolaire

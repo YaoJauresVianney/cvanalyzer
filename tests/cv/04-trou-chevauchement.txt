@@ -1,0 +1,28 @@
+Serge N'Dri
+Administrateur systèmes et réseaux
+Marcory Zone 4, Abidjan | serge.ndri@example.com | +225 05 00 00 04 04
+
+PROFIL
+Administrateur systèmes et réseaux, habitué aux environnements Windows Server et Linux des petites entreprises.
+
+EXPÉRIENCE
+Consultant réseau indépendant, 03/2023 à 11/2026
+• Installation de réseaux Wi-Fi pour 12 petites entreprises.
+• Dépannage à distance et rédaction des guides d'utilisation.
+Administrateur réseaux, Ébène Services, Abidjan, 09/2020 à 08/2024
+• Administration de 8 serveurs Windows Server et Linux.
+• Mise en place de sauvegardes quotidiennes avec Veeam.
+Formateur informatique à temps partiel, Centre Horizon, Abidjan, 07/2018 à 06/2019
+• Animation de cours de bureautique pour des groupes de 15 adultes.
+Technicien support, Palmier Assurances, Abidjan, 01/2016 à 12/2018
+• Assistance à 200 utilisateurs, par téléphone et sur place.
+• Préparation et remplacement des postes de travail.
+
+FORMATION
+BTS Réseaux et télécommunications, Abidjan, 2015
+
+COMPÉTENCES
+Windows Server, Linux, Veeam, Wi-Fi, support aux utilisateurs
+
+LANGUES
+Français courant, anglais technique
