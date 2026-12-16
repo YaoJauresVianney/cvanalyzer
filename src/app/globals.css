@@ -1,1 +1,68 @@
 @import "tailwindcss";
+
+/* Couleurs et police de la maquette. */
+@theme inline {
+  --font-sans: var(--font-jost), "Century Gothic", Futura, sans-serif;
+}
+
+@theme {
+  --color-fond: #f4f5f3;
+  --color-papier: #ffffff;
+  --color-encre: #15181b;
+  --color-encre-douce: #3c4246;
+  --color-discret: #565c61;
+  --color-trait: #d5d9d8;
+  --color-gris: #c9cece;
+  --color-voile: #e6e9e8;
+  --color-relief: #8a9094;
+
+  /* Une couleur par catégorie : compétences, faiblesses, améliorations. */
+  --color-bleu: #1f55a5;
+  --color-bleu-fonce: #184685;
+  --color-rouge: #d4321f;
+  --color-rouge-clair: #e55a45;
+  --color-rouge-fonce: #a92616;
+  --color-rouge-texte: #b02415;
+  --color-jaune: #f2b50c;
+  --color-jaune-fonce: #cb9300;
+
+  /* Largeur à partir de laquelle la page passe à deux colonnes. */
+  --breakpoint-duo: 61.25rem;
+
+  --ease-sortie: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-monter: monter 0.8s var(--ease-sortie) both;
+  @keyframes monter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-fond font-sans text-[18px] leading-normal text-encre;
+  }
+
+  button:not(:disabled),
+  label:has(input) {
+    cursor: pointer;
+  }
+
+  /* Un champ de fichier invisible montre son focus sur le bouton qui l'entoure. */
+  :focus-visible,
+  label:has(input[type="file"]:focus-visible) {
+    outline: 3px solid var(--color-bleu);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

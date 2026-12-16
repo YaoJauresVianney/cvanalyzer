@@ -1,0 +1,115 @@
+/* Toutes les mesures suivent la largeur de la scène (cqw) : elle grandit d'un bloc. */
+.scene {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.scene > * {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+.disque {
+  left: 34cqw;
+  top: 2cqw;
+  width: 60cqw;
+  height: 60cqw;
+}
+.barre {
+  left: 66cqw;
+  top: 33cqw;
+  width: 34cqw;
+  height: 1.4cqw;
+  background: var(--color-encre);
+  transform: rotate(-45deg);
+}
+.scene > .feuille {
+  left: 15cqw;
+  top: 17cqw;
+  width: 46cqw;
+  height: 65cqw;
+  padding: 5cqw;
+  overflow: hidden;
+  background: var(--color-papier);
+  box-shadow:
+    0 2px 3px rgb(21 24 27 / 0.08),
+    0 26px 48px rgb(21 24 27 / 0.16);
+  transform-origin: 50% 50%;
+  transform: perspective(1400px) rotateX(7deg) rotateY(-12deg) rotateZ(-8deg);
+}
+.cube {
+  left: 61cqw;
+  top: 63cqw;
+  width: 21cqw;
+  height: 21cqw;
+}
+.pyramide {
+  left: 3cqw;
+  top: 69cqw;
+  width: 22cqw;
+  height: 22cqw;
+}
+
+.solide {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 14px 16px rgb(21 24 27 / 0.18));
+  animation: flotter 5s ease-in-out infinite alternate;
+}
+.pyramide .solide {
+  animation-duration: 6.5s;
+  animation-direction: alternate-reverse;
+}
+@keyframes flotter {
+  to {
+    transform: translateY(-1.4cqw);
+  }
+}
+
+.lignes {
+  display: flex;
+  flex-direction: column;
+  gap: 1.9cqw;
+}
+.lignes span {
+  display: block;
+  height: 1.1cqw;
+  background: var(--color-gris);
+}
+.lignes .titre {
+  height: 1.7cqw;
+  margin-top: 1.8cqw;
+  background: var(--color-encre);
+}
+.identite {
+  display: flex;
+  align-items: center;
+  gap: 2.6cqw;
+  padding-bottom: 2cqw;
+}
+.identite svg {
+  flex: none;
+  width: 10cqw;
+  height: 10cqw;
+}
+.identite div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
+}
+.identite .nom {
+  height: 2cqw;
+  background: var(--color-encre);
+}
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6cqw;
+}
+.cases span {
+  height: 3.4cqw;
+}
