@@ -69,3 +69,8 @@ export const Rapport = z.object({
 });
 
 export type Rapport = z.infer<typeof Rapport>;
+
+/** Erreurs de format lisibles par le modèle : « notes.langue.note : … ». */
+export function decrireErreurs(erreur: z.ZodError): string[] {
+  return erreur.issues.map((i) => `${i.path.join(".") || "entrée"} : ${i.message}`);
+}

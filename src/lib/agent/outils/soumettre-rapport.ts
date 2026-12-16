@@ -1,4 +1,4 @@
-import { Rapport } from "../schema";
+import { decrireErreurs, Rapport } from "../schema";
 import { calculerCorrespondance, calculerScore } from "../score";
 import { normaliser, normaliserAvecPositions, trouver } from "@/lib/texte";
 
@@ -12,12 +12,7 @@ export function soumettreRapport(
   { texteCv, texteOffre }: { texteCv: string; texteOffre: string | null },
 ): ResultatRapport {
   const lecture = Rapport.safeParse(entree);
-  if (!lecture.success) {
-    return {
-      accepte: false,
-      erreurs: lecture.error.issues.map((i) => `${i.path.join(".") || "rapport"} : ${i.message}`),
-    };
-  }
+  if (!lecture.success) return { accepte: false, erreurs: decrireErreurs(lecture.error) };
 
   const rapport = lecture.data;
   const erreurs = [
