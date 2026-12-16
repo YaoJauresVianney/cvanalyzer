@@ -5,11 +5,11 @@ import { analyserCv, ErreurAgent } from "@/lib/agent/boucle";
 import { masquerEmailsEtTelephones } from "@/lib/cv/masquer";
 import {
   DemandeAnalyse,
-  TAILLES,
   type ChampDemande,
   type ErreurHttp,
   type Evenement,
 } from "@/lib/protocole";
+import { TAILLES } from "@/lib/tailles";
 
 export const maxDuration = 120; // la boucle s'arrête à 90 s
 

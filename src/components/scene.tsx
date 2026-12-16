@@ -1,9 +1,27 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import styles from "./scene.module.css";
 
-/** Illustration décorative : un CV entouré des trois formes de l'application. */
-export function Scene() {
+/**
+ * Illustration décorative : un CV entouré des trois formes de l'application.
+ * Elle suit la souris, et la feuille se redresse pendant un glisser-déposer.
+ */
+export function Scene({ depot = false }: { depot?: boolean }) {
+  const scene = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function suivre({ pointerType, clientX, clientY }: PointerEvent) {
+      if (pointerType !== "mouse") return;
+      scene.current?.style.setProperty("--px", ((clientX / innerWidth) * 2 - 1).toFixed(3));
+      scene.current?.style.setProperty("--py", ((clientY / innerHeight) * 2 - 1).toFixed(3));
+    }
+    addEventListener("pointermove", suivre);
+    return () => removeEventListener("pointermove", suivre);
+  }, []);
+
   return (
-    <div className={styles.scene} aria-hidden="true">
+    <div ref={scene} className={`${styles.scene} ${depot ? styles.depot : ""}`} aria-hidden="true">
       <svg className={styles.disque} viewBox="0 0 100 100">
         <circle className="fill-bleu" cx="50" cy="50" r="48" />
         <path className="fill-bleu-fonce" d="M84 16A48.1 48.1 0 0 1 16 84A56 56 0 0 0 84 16z" />

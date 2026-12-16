@@ -1,8 +1,7 @@
 // Ce que le navigateur et POST /api/analyze s'échangent.
 import { z } from "zod";
 import type { Analyse, CodeErreur } from "./agent/boucle";
-
-export const TAILLES = { cvMin: 300, cvMax: 20_000, offreMax: 10_000 };
+import { TAILLES } from "./tailles";
 
 export const DemandeAnalyse = z.object({
   texteCv: z.string().trim().min(TAILLES.cvMin).max(TAILLES.cvMax),
