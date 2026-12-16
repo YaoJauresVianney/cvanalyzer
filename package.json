@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
-    "cv": "node scripts/generer-cv.mjs"
+    "cv": "node scripts/generer-cv.mjs",
+    "analyser": "tsx --env-file=.env.local scripts/analyser.mts"
   },
   "dependencies": {
     "@google/genai": "^3.10.0",
@@ -28,6 +29,7 @@
     "eslint-config-next": "16.5.2",
     "pdfkit": "^0.21.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^4.1.12"
   }

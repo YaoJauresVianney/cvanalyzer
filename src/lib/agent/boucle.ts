@@ -83,15 +83,25 @@ export async function analyserCv({
   mesures = { appels: 0, tokens: 0 },
   limites = LIMITES,
 }: Options): Promise<Analyse> {
-  const finDuTemps = AbortSignal.timeout(limites.dureeMs);
-  const arret = signal ? AbortSignal.any([signal, finDuTemps]) : finDuTemps;
+  const arret = new AbortController();
+  const minuteur = setTimeout(() => arret.abort(new ErreurAgent("limite")), limites.dureeMs);
+  const annuler = () => arret.abort(signal?.reason);
+  if (signal?.aborted) annuler();
+  signal?.addEventListener("abort", annuler, { once: true });
+  // Le SDK peut perdre le signal quand Node libère de la mémoire : l'appel
+  // continuerait sans limite. On cesse donc de l'attendre nous-mêmes.
+  const interruption = new Promise<never>((_, refuser) => {
+    arret.signal.addEventListener("abort", () => refuser(arret.signal.reason), { once: true });
+  });
+  interruption.catch(() => {}); // lue seulement pendant un appel
+
   const bilan: Bilan = { periodes: null, rapport: null };
   const historique: Interactions.Step[] = [message(redigerDemande(texteCv, texteOffre))];
   let relanceFaite = false;
 
   async function appeler(finObligatoire: boolean) {
     try {
-      const reponse = await client.interactions.create(
+      const demande = client.interactions.create(
         {
           model: modele,
           store: false,
@@ -105,23 +115,25 @@ export async function analyserCv({
           },
         },
         // Le SDK relance 4 fois par défaut, même quand le quota est atteint.
-        { signal: arret, maxRetries: 0 },
+        { signal: arret.signal, maxRetries: 0 },
       );
+      const reponse = await Promise.race([demande, interruption]);
       if (reponse.status === "failed") throw new ErreurAgent("indisponible");
       return reponse;
     } catch (cause) {
-      arret.throwIfAborted();
+      arret.signal.throwIfAborted();
       const erreur = traduire(cause);
       // 4xx : clé ou modèle mal configuré, une relance n'y changerait rien.
       const passagere = erreur.code === "indisponible" && !(erreur.statut && erreur.statut < 500);
       if (!passagere || relanceFaite) throw erreur;
       relanceFaite = true;
-      await attendre(limites.relanceMs, undefined, { signal: arret });
+      await attendre(limites.relanceMs, undefined, { signal: arret.signal });
       return appeler(finObligatoire);
     }
   }
 
   try {
+    arret.signal.throwIfAborted();
     surEtape("Lecture du CV");
     while (mesures.appels < limites.appels) {
       mesures.appels++;
@@ -146,12 +158,14 @@ export async function analyserCv({
       }
       if (demandes.length === 0) historique.push(message(RAPPEL));
     }
+    throw new ErreurAgent("limite");
   } catch (erreur) {
-    signal?.throwIfAborted();
-    if (finDuTemps.aborted) throw new ErreurAgent("limite");
+    arret.signal.throwIfAborted(); // lève « limite » ou la raison de l'utilisateur
     throw erreur;
+  } finally {
+    clearTimeout(minuteur);
+    signal?.removeEventListener("abort", annuler);
   }
-  throw new ErreurAgent("limite");
 }
 
 function message(text: string): Interactions.Step {

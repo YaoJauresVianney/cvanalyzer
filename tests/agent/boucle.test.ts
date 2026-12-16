@@ -171,18 +171,12 @@ describe("limites", () => {
     await expect(analyser(client)).resolves.toMatchObject({ score: 61 });
   });
 
+  // Ignore le signal, comme le vrai SDK quand Node a libéré sa mémoire.
   const sansReponse: ClientGemini = {
-    interactions: {
-      create: (_, { signal }) =>
-        new Promise((_, refuser) => {
-          const annuler = () => refuser(Object.assign(new Error("annulé"), { status: undefined }));
-          if (signal.aborted) annuler();
-          signal.addEventListener("abort", annuler);
-        }),
-    },
+    interactions: { create: () => new Promise(() => {}) },
   };
 
-  test("s'arrête quand le temps est écoulé, même pendant un appel", async () => {
+  test("s'arrête quand le temps est écoulé, même si l'appel ignore le signal", async () => {
     const limites = { ...LIMITES, dureeMs: 20 };
     await expect(analyser(sansReponse, { limites })).rejects.toMatchObject({ code: "limite" });
   });
@@ -192,6 +186,9 @@ describe("limites", () => {
     const analyse = analyser(sansReponse, { signal: annulation.signal });
     annulation.abort();
     await expect(analyse).rejects.toMatchObject({ name: "AbortError" });
+    await expect(analyser(sansReponse, { signal: annulation.signal })).rejects.toMatchObject({
+      name: "AbortError",
+    });
   });
 });
 

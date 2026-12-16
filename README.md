@@ -20,3 +20,4 @@ npm run dev                  # http://localhost:3000
 | `npm run lint` | Contrôle du code |
 | `npm run build` | Version de production |
 | `npm run cv` | Recrée les PDF et les DOCX des CV fictifs (`tests/cv`) à partir des textes |
+| `npm run analyser -- tests/cv/03-missions-vagues.txt` | Analyse un CV fictif avec la vraie API Gemini (clé dans `.env.local`) |
