@@ -1,12 +1,15 @@
 "use client";
 
 import { useRef, useState, type DragEvent } from "react";
+import type { Analyse } from "@/lib/agent/boucle";
+import { ErreurAnalyse, lancerAnalyse } from "@/lib/analyser";
 import { extraireTexte, RefusFichier } from "@/lib/cv/extraire";
 import { masquerAutomatiquement, proposerMasquages } from "@/lib/cv/masquer";
 import { MODE_REEL } from "@/lib/mode";
 import { Bouton } from "./bouton";
 import { EcranAnalyse } from "./ecran-analyse";
 import { EcranImport } from "./ecran-import";
+import { EcranResultats } from "./ecran-resultats";
 import { EcranVerification, type Saisie } from "./ecran-verification";
 import { EnTete } from "./en-tete";
 import { Scene } from "./scene";
@@ -17,7 +20,11 @@ export function Application() {
   const [saisie, setSaisie] = useState<Saisie | null>(null);
   const [offre, setOffre] = useState("");
   const [code, setCode] = useState("");
-  const [analyse, setAnalyse] = useState(false);
+  /** Étapes reçues de l'agent, ou null si aucune analyse n'est en cours. */
+  const [etapes, setEtapes] = useState<string[] | null>(null);
+  const [echec, setEchec] = useState<ErreurAnalyse | null>(null);
+  const [analyse, setAnalyse] = useState<Analyse | null>(null);
+  const annulation = useRef<AbortController>(null);
   const [lecture, setLecture] = useState<string | null>(null);
   const [erreur, setErreur] = useState("");
   const [depot, setDepot] = useState(false);
@@ -71,9 +78,34 @@ export function Application() {
     if (!saisie) void importer(e.dataTransfer.files[0]);
   }
 
+  async function analyser() {
+    if (!saisie || etapes) return;
+    const controle = new AbortController();
+    annulation.current = controle;
+    setEchec(null);
+    setEtapes([]);
+    try {
+      setAnalyse(
+        await lancerAnalyse({
+          texteCv: saisie.texte,
+          texteOffre: offre.trim() || null,
+          code,
+          signal: controle.signal,
+          surEtape: (etape) => setEtapes((recues) => recues && [...recues, etape]),
+        }),
+      );
+    } catch (e) {
+      if (e instanceof ErreurAnalyse) setEchec(e);
+      else if (!controle.signal.aborted) throw e;
+    } finally {
+      setEtapes(null);
+    }
+  }
+
   function recommencer() {
     setSaisie(null);
-    setAnalyse(false);
+    setAnalyse(null);
+    setEchec(null);
   }
 
   return (
@@ -91,22 +123,34 @@ export function Application() {
       )}
       <div className="mx-auto flex w-full max-w-[1328px] flex-1 flex-col px-6">
         <EnTete>
-          {saisie && (
+          {saisie && !etapes && (
             <Bouton variante="contour" onClick={recommencer}>
               Autre CV
             </Bouton>
           )}
         </EnTete>
-        {saisie && analyse && <EcranAnalyse surRetour={() => setAnalyse(false)} />}
-        {saisie && !analyse && (
+        {saisie && etapes && (
+          <EcranAnalyse
+            nom={saisie.nom}
+            avecOffre={offre.trim() !== ""}
+            recues={etapes}
+            surAnnuler={() => annulation.current?.abort()}
+          />
+        )}
+        {analyse && <EcranResultats analyse={analyse} />}
+        {saisie && !etapes && !analyse && (
           <EcranVerification
             saisie={saisie}
             offre={offre}
             code={code}
+            erreur={echec}
             surSaisie={setSaisie}
             surOffre={setOffre}
-            surCode={setCode}
-            surAnalyse={() => setAnalyse(true)}
+            surCode={(nouveau) => {
+              setCode(nouveau);
+              setEchec(null);
+            }}
+            surAnalyse={analyser}
           />
         )}
         {!saisie && (

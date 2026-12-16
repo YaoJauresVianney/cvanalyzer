@@ -10,7 +10,9 @@
 .scene > * {
   position: absolute;
   transform-origin: 0 0;
-  transition: transform 1.2s cubic-bezier(0.3, 0.9, 0.25, 1);
+  transition:
+    transform 1.2s cubic-bezier(0.3, 0.9, 0.25, 1),
+    opacity 0.8s ease;
 }
 
 .disque {
@@ -44,6 +46,47 @@
 }
 .depot > .feuille {
   transform: perspective(1400px) rotateX(0) rotateY(0) rotateZ(-3deg) scale(1.07);
+}
+
+/* Pendant l'analyse, la feuille fait face et les formes se rangent à sa droite. */
+.analyse > .disque {
+  transform: translate(46cqw, 16cqw) scale(0.2167);
+}
+.analyse > .feuille {
+  transform: perspective(1400px) rotateX(calc(0deg - var(--py, 0) * 2deg))
+    rotateY(calc(var(--px, 0) * 3deg)) rotateZ(0) scale(1.24);
+}
+.scene.analyse > .cube {
+  transform: translate(19cqw, -21cqw) scale(0.62);
+  transition-delay: 0s, 0.35s;
+}
+.scene.analyse > .pyramide {
+  transform: translate(77cqw, -4cqw) scale(0.59);
+  transition-delay: 0s, 0.7s;
+}
+.scene.analyse > .barre {
+  transform: rotate(-45deg) scaleX(0);
+  opacity: 0;
+}
+.scene.analyse .solide {
+  animation: none;
+}
+.balayage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--color-encre);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.analyse .balayage {
+  opacity: 1;
+  animation: balayer 2.6s ease-in-out infinite alternate;
+}
+@keyframes balayer {
+  to {
+    transform: translateY(64cqw);
+  }
 }
 .cube {
   left: 61cqw;
@@ -85,6 +128,7 @@
   display: block;
   height: 1.1cqw;
   background: var(--color-gris);
+  transition: background-color 0.9s ease;
 }
 .lignes .titre {
   height: 1.7cqw;

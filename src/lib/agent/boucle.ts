@@ -1,5 +1,6 @@
 import { setTimeout as attendre } from "node:timers/promises";
 import type { Interactions } from "@google/genai";
+import { ETAPES } from "@/lib/etapes";
 import { CONSIGNES, RAPPEL, redigerDemande } from "./consignes";
 import { executerOutil, OUTILS, type Bilan, type Contexte } from "./outils";
 import type { Periodes } from "./outils/analyser-periodes";
@@ -62,11 +63,11 @@ interface Options extends Contexte {
   limites?: typeof LIMITES;
 }
 
-const ETAPES: Record<string, string> = {
-  analyser_periodes: "Vérification des périodes",
-  analyser_redaction: "Analyse de la rédaction",
-  chercher_mots_cles: "Recherche de mots-clés",
-  soumettre_rapport: "Contrôle du rapport",
+const ETAPES_OUTILS: Record<string, string> = {
+  analyser_periodes: ETAPES.periodes,
+  analyser_redaction: ETAPES.redaction,
+  chercher_mots_cles: ETAPES.motsCles,
+  soumettre_rapport: ETAPES.controle,
 };
 
 /**
@@ -134,7 +135,7 @@ export async function analyserCv({
 
   try {
     arret.signal.throwIfAborted();
-    surEtape("Lecture du CV");
+    surEtape(ETAPES.lecture);
     while (mesures.appels < limites.appels) {
       mesures.appels++;
       const { steps = [], usage } = await appeler(mesures.appels > limites.appelsLibres);
@@ -143,7 +144,7 @@ export async function analyserCv({
 
       const demandes = steps.filter((etape) => etape.type === "function_call");
       for (const { id, name, arguments: entree } of demandes) {
-        if (ETAPES[name]) surEtape(ETAPES[name]);
+        if (ETAPES_OUTILS[name]) surEtape(ETAPES_OUTILS[name]);
         const resultat = executerOutil(name, entree, { texteCv, texteOffre }, bilan);
         historique.push({
           type: "function_result",
@@ -157,6 +158,8 @@ export async function analyserCv({
         return { rapport, score, correspondance, periodes: bilan.periodes };
       }
       if (demandes.length === 0) historique.push(message(RAPPEL));
+      // Les outils répondent aussitôt : le temps qui suit est celui de la rédaction.
+      else if (!demandes.some(({ name }) => name === "soumettre_rapport")) surEtape(ETAPES.rapport);
     }
     throw new ErreurAgent("limite");
   } catch (erreur) {

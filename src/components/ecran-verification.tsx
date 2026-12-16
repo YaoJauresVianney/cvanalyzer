@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import type { CodeEchec, ErreurAnalyse } from "@/lib/analyser";
 import { masquerPassage, masquerSelection, type Proposition } from "@/lib/cv/masquer";
 import { MODE_REEL } from "@/lib/mode";
 import { TAILLES } from "@/lib/tailles";
 import { normaliserAvecPositions, trouver } from "@/lib/texte";
 import { Bouton } from "./bouton";
 import { ChampOffre } from "./champ-offre";
+import { useFocusInitial } from "./use-focus-initial";
 
 /** Ce que l'utilisateur vérifie avant l'envoi. Conservé après une erreur. */
 export interface Saisie {
@@ -21,6 +23,8 @@ interface Props {
   saisie: Saisie;
   offre: string;
   code: string;
+  /** Échec de l'analyse précédente. */
+  erreur: ErreurAnalyse | null;
   surSaisie: (saisie: Saisie) => void;
   surOffre: (texte: string) => void;
   surCode: (code: string) => void;
@@ -33,19 +37,26 @@ const LIBELLES: Record<Proposition["repere"], string> = {
   "DATE DE NAISSANCE": "Date de naissance",
 };
 
+/** Échecs passagers. Pour un quota atteint, il faut attendre. */
+const REESSAYER: CodeEchec[] = ["indisponible", "limite", "interne", "connexion"];
+
 const nombre = (n: number) => n.toLocaleString("fr-FR");
 
 export function EcranVerification({
   saisie,
   offre,
   code,
+  erreur,
   surSaisie,
   surOffre,
   surCode,
   surAnalyse,
 }: Props) {
   const { nom, texte, propositions, accord } = saisie;
-  const titre = useRef<HTMLHeadingElement>(null);
+  // Le code refusé se corrige dans son champ ; les autres erreurs s'affichent en haut.
+  const codeRefuse = erreur?.code === "acces";
+  const titre = useFocusInitial<HTMLHeadingElement>();
+  const champCode = useRef<HTMLInputElement>(null);
   const titreRepere = useRef<HTMLHeadingElement>(null);
   const champTexte = useRef<HTMLTextAreaElement>(null);
   const champOffre = useRef<HTMLTextAreaElement>(null);
@@ -53,9 +64,8 @@ export function EcranVerification({
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    scrollTo(0, 0);
-    titre.current?.focus({ preventScroll: true });
-  }, []);
+    if (codeRefuse) champCode.current?.focus();
+  }, [codeRefuse]);
 
   const source = normaliserAvecPositions(texte);
   const visibles = propositions.filter(({ passage }) => trouver(source, passage));
@@ -109,7 +119,24 @@ export function EcranVerification({
         <p className="mt-2.5 wrap-anywhere text-discret">{nom}</p>
       </div>
 
+      {erreur && !codeRefuse && (
+        <div role="alert" className="flex max-w-[776px] flex-col items-start gap-4 bg-rouge-pale p-5">
+          <p>
+            <strong className="block font-semibold text-rouge-texte">
+              L’analyse n’a pas abouti
+            </strong>
+            {erreur.message} Votre texte est conservé.
+          </p>
+          {REESSAYER.includes(erreur.code) && (
+            <Bouton type="submit" form="verification">
+              Réessayer
+            </Bouton>
+          )}
+        </div>
+      )}
+
       <form
+        id="verification"
         onSubmit={envoyer}
         className="grid items-start gap-10 duo:grid-cols-[minmax(0,1fr)_minmax(0,440px)] duo:gap-16"
       >
@@ -207,6 +234,7 @@ export function EcranVerification({
               Code d’accès
             </label>
             <input
+              ref={champCode}
               id="code"
               value={code}
               onChange={(e) => surCode(e.target.value)}
@@ -214,11 +242,17 @@ export function EcranVerification({
               autoComplete="off"
               autoCapitalize="none"
               spellCheck={false}
+              aria-invalid={codeRefuse}
               aria-describedby="code-aide"
-              className="min-h-[50px] w-full border-[1.5px] border-encre bg-papier px-4 text-[17px]"
+              className="min-h-[50px] w-full border-[1.5px] border-encre bg-papier px-4 text-[17px] aria-invalid:border-rouge"
             />
-            <p id="code-aide" className="text-[16px] text-discret">
-              Il vous a été donné par la personne qui gère l’application.
+            <p
+              id="code-aide"
+              className={`text-[16px] ${codeRefuse ? "font-medium text-rouge-texte" : "text-discret"}`}
+            >
+              {codeRefuse
+                ? "Ce code est incorrect. Corrigez-le, puis relancez l’analyse."
+                : "Il vous a été donné par la personne qui gère l’application."}
             </p>
           </div>
 

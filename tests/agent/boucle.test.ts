@@ -107,6 +107,7 @@ describe("déroulement", () => {
       "Lecture du CV",
       "Vérification des périodes",
       "Analyse de la rédaction",
+      "Rédaction du rapport",
       "Contrôle du rapport",
     ]);
     expect(mesures).toEqual({ appels: 2, tokens: 200 });
