@@ -48,3 +48,19 @@ export function rapportFictif(): Rapport {
     offre: null,
   };
 }
+
+/** CV fictif dont viennent les citations de rapportFictif. */
+export const CV_FICTIF = `[NOM]
+Assistante commerciale
+
+Expérience
+Assistante commerciale, Comptoir du Plateau, depuis 2022
+• Gestion des clients et des commandes.
+• Préparation des devis et des factures sous Sage.
+• Relance de 1 200 factures en retard.
+Caissière, Marché des Rosiers, 2020 à 2022
+• Encaissement et accueil des clients, 35 heures par semaine.
+
+Compétences
+Word, Internet, Excel. Excellent relationnel.
+`;
