@@ -19,13 +19,19 @@
   /* Une couleur par catégorie : compétences, faiblesses, améliorations. */
   --color-bleu: #1f55a5;
   --color-bleu-fonce: #184685;
+  --color-bleu-pale: #e3ebf6;
+  --color-bleu-moyen: #bbd0ec;
   --color-rouge: #d4321f;
   --color-rouge-clair: #e55a45;
   --color-rouge-fonce: #a92616;
   --color-rouge-texte: #b02415;
   --color-rouge-pale: #fbe4e0;
+  --color-rouge-moyen: #f5bdb3;
   --color-jaune: #f2b50c;
   --color-jaune-fonce: #cb9300;
+  --color-jaune-pale: #fdf3d0;
+  --color-jaune-clair: #fbe7a6;
+  --color-jaune-moyen: #f8db78;
 
   /* Largeur à partir de laquelle la page passe à deux colonnes. */
   --breakpoint-duo: 61.25rem;
@@ -37,6 +43,14 @@
     from {
       opacity: 0;
       transform: translateY(14px);
+    }
+  }
+
+  --animate-deplier: deplier 1.1s var(--ease-sortie) backwards;
+  @keyframes deplier {
+    from {
+      opacity: 0;
+      transform: perspective(1600px) rotateY(14deg) rotateZ(-2deg);
     }
   }
 }

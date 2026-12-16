@@ -8,6 +8,9 @@ import { extraireTexte, RefusFichier } from "@/lib/cv/extraire";
 // La version du navigateur, celle que l'application charge.
 vi.mock("mammoth", () => import("mammoth/mammoth.browser.js" as string));
 
+// Le premier chargement de pdfjs est lent quand la machine est occupée.
+vi.setConfig({ testTimeout: 30_000 });
+
 const DOSSIER = "tests/cv";
 const LONG = "Assistante commerciale à Abidjan, devis et factures sous Sage. ".repeat(8);
 

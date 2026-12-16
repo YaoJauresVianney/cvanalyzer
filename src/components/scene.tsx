@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Solide } from "./formes";
 import styles from "./scene.module.css";
 
 const COULEURS = ["", "var(--color-bleu)", "var(--color-rouge)", "var(--color-jaune)"];
@@ -47,10 +48,7 @@ export function Scene({ depot = false, avancement }: Props) {
 
   return (
     <div ref={scene} className={`${styles.scene} ${pose}`} aria-hidden="true">
-      <svg className={styles.disque} style={solide(1)} viewBox="0 0 100 100">
-        <circle className="fill-bleu" cx="50" cy="50" r="48" />
-        <path className="fill-bleu-fonce" d="M84 16A48.1 48.1 0 0 1 16 84A56 56 0 0 0 84 16z" />
-      </svg>
+      <Solide categorie="competences" className={styles.disque} style={solide(1)} />
       <div className={styles.barre} />
       <div className={styles.feuille}>
         <div className={styles.lignes}>
@@ -85,17 +83,10 @@ export function Scene({ depot = false, avancement }: Props) {
         <div className={styles.balayage} />
       </div>
       <div className={styles.cube} style={solide(2)}>
-        <svg className={styles.solide} viewBox="0 0 100 100">
-          <path className="fill-rouge-clair" d="M50 3l42 23.5L50 50 8 26.5z" />
-          <path className="fill-rouge" d="M8 26.5L50 50v48L8 74.5z" />
-          <path className="fill-rouge-fonce" d="M92 26.5L50 50v48l42-23.5z" />
-        </svg>
+        <Solide categorie="faiblesses" className={styles.solide} />
       </div>
       <div className={styles.pyramide} style={solide(3)}>
-        <svg className={styles.solide} viewBox="0 0 100 100">
-          <path className="fill-jaune" d="M50 5L5 78l54 18z" />
-          <path className="fill-jaune-fonce" d="M50 5l9 91 36-23z" />
-        </svg>
+        <Solide categorie="ameliorations" className={styles.solide} />
       </div>
     </div>
   );

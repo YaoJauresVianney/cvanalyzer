@@ -137,7 +137,7 @@ export function Application() {
             surAnnuler={() => annulation.current?.abort()}
           />
         )}
-        {analyse && <EcranResultats analyse={analyse} />}
+        {saisie && analyse && <EcranResultats analyse={analyse} texteCv={saisie.texte} />}
         {saisie && !etapes && !analyse && (
           <EcranVerification
             saisie={saisie}
