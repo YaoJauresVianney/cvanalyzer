@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { normaliser } from "../texte";
+import { normaliser } from "@/lib/texte";
 
 export const EntreeRedaction = z.object({
   puces: z.array(z.string()).describe("Puces du CV, recopiées telles quelles"),

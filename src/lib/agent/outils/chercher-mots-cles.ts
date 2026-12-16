@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { normaliserAvecPositions, trouver } from "../texte";
+import { normaliserAvecPositions, trouver } from "@/lib/texte";
 
 const MARGE = 40; // caractères gardés de chaque côté du mot trouvé
 

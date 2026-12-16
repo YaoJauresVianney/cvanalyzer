@@ -45,17 +45,22 @@ export function normaliser(texte: string): string {
   return normaliserAvecPositions(texte).texte.trim();
 }
 
+export interface Place {
+  debut: number;
+  fin: number;
+}
+
 /**
  * Cherche une expression en mots entiers : « Excel » n'est pas dans
- * « excellent », ni « C » dans « C++ ». Renvoie sa place dans l'original.
+ * « excellent », ni « C » dans « C++ ». Renvoie ses places dans l'original.
  */
-export function trouver(
+export function trouverTout(
   source: TexteNormalise,
   expression: string,
   { pluriel = false } = {},
-): { debut: number; fin: number } | null {
+): Place[] {
   const cherche = normaliser(expression);
-  if (!cherche) return null;
+  if (!cherche) return [];
 
   const echappe = cherche.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const avant = /^[\p{L}\p{N}]/u.test(cherche) ? "(?<![\\p{L}\\p{N}])" : "";
@@ -63,10 +68,17 @@ export function trouver(
   // Pas de pluriel sur les mots très courts : « C » trouverait « CS ».
   const s = pluriel && /\p{L}{3}$/u.test(cherche) ? "[sx]?" : "";
 
-  const trouve = new RegExp(avant + echappe + s + apres, "u").exec(source.texte);
-  if (!trouve) return null;
-  return {
+  const motif = new RegExp(avant + echappe + s + apres, "gu");
+  return [...source.texte.matchAll(motif)].map((trouve) => ({
     debut: source.positions[trouve.index],
     fin: source.positions[trouve.index + trouve[0].length] ?? source.original.length,
-  };
+  }));
+}
+
+export function trouver(
+  source: TexteNormalise,
+  expression: string,
+  options?: { pluriel?: boolean },
+): Place | null {
+  return trouverTout(source, expression, options)[0] ?? null;
 }

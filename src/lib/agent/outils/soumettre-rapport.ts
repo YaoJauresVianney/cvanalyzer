@@ -1,6 +1,6 @@
 import { Rapport } from "../schema";
 import { calculerCorrespondance, calculerScore } from "../score";
-import { normaliser, normaliserAvecPositions, trouver } from "../texte";
+import { normaliser, normaliserAvecPositions, trouver } from "@/lib/texte";
 
 export type ResultatRapport =
   | { accepte: true; rapport: Rapport; score: number; correspondance: number | null }
